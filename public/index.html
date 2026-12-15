@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-teleprompter | @jmjlabs WPM-Calibrated Studio Broadcast Teleprompter</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>app-teleprompter</h1>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="play-btn" class="btn-primary">Start (Space)</button>
+        <button type="button" id="reset-btn" class="btn-outline">Reset (R)</button>
+        <label class="ctrl-item">
+          WPM <input id="wpm-range" type="range" min="70" max="280" value="145" />
+          <strong id="wpm-val">145</strong>
+        </label>
+        <label class="ctrl-item">
+          Size <input id="size-range" type="range" min="28" max="76" value="44" />
+          <strong id="size-val">44px</strong>
+        </label>
+        <button type="button" id="mirror-x-btn" class="btn-outline">Mirror X (M)</button>
+        <button type="button" id="mirror-y-btn" class="btn-outline">Mirror Y</button>
+        <button type="button" id="edit-toggle-btn" class="btn-outline">Edit Script (E)</button>
+      </div>
+    </header>
+
+    <section id="editor-drawer" class="editor-drawer" style="display:none">
+      <div class="drawer-head">
+        <span>SCRIPT SOURCE (SUPPORTS ## CUES &amp; [PAUSE 2s] AUTO-HOLDS)</span>
+        <span id="script-metrics">0 words &middot; 00:00 est</span>
+      </div>
+      <textarea id="script-textarea" rows="8" aria-label="Teleprompter Script Source"></textarea>
+    </section>
+
+    <div class="studio-body">
+      <aside class="cue-sidebar">
+        <div class="side-label">CUE MARKERS</div>
+        <div id="cue-list" class="cue-list"></div>
+        <div class="telemetry-box">
+          <div>STATE: <strong id="st-val">IDLE</strong></div>
+          <div>REMAINING: <strong id="rem-val">00:00</strong></div>
+          <div>VELOCITY: <strong id="vel-val">0 px/s</strong></div>
+          <div>PROGRESS: <strong id="prog-val">0%</strong></div>
+        </div>
+      </aside>
+
+      <main class="prompter-stage" id="prompter-stage">
+        <div class="eyeline-band" id="eyeline-band">
+          <span class="eyeline-arrow">&blacktriangleright;</span>
+        </div>
+        <div id="overlay-badge" class="overlay-badge" style="display:none">3</div>
+
+        <div id="mirror-viewport" class="mirror-viewport">
+          <div id="scroll-track" class="scroll-track"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

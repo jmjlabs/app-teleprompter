@@ -1,0 +1,17 @@
+{
+  "name": "@jmjlabs/app-teleprompter",
+  "version": "1.0.0",
+  "description": "Studio broadcast teleprompter & WPM-calibrated script pacing engine featuring sub-pixel smooth scroll kinematics, beam-splitter X/Y mirroring, eye-line focus band, and timed [PAUSE Ns] / [CUE] stage directives.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}
